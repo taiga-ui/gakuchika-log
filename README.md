@@ -1,4 +1,4 @@
-# gakuchika-log
+# 📝 gakuchika-log
 
 大学生活の経験を記録・整理し、振り返りを通じて、自分の言葉でガクチカやESにまとめるためのアプリです。
 
@@ -6,7 +6,9 @@
 
 AIによる文章の自動生成ではなく、経験を残し、後から見つけて振り返ることを支援します。
 
-## Project Information
+---
+
+## 📋 Project Information
 
 | 項目 | 内容 |
 | --- | --- |
@@ -15,13 +17,17 @@ AIによる文章の自動生成ではなく、経験を残し、後から見つ
 | 担当 | 要件定義・UI/UX設計・アプリ設計・フロントエンド実装 |
 | 技術 | React Native、Expo、TypeScript、Expo Router、Zustand、AsyncStorage、Jest |
 
-## Background
+---
+
+## 🎯 Background
 
 大学生活では、授業、研究、サークル、アルバイトなど、ガクチカにつながる経験が日々生まれます。就職活動で文章を書く段階になってから、取り組みや苦労、工夫を思い出して整理するのは簡単ではありません。
 
 経験をその都度記録し、プロジェクトやカテゴリで整理することで、後から振り返り、ガクチカやESに向けて自分の言葉でまとめられるようにすることを目指しています。
 
-## Concept & Design Philosophy
+---
+
+## 🧭 Concept & Design Philosophy
 
 経験を単なる文章の断片として保管するのではなく、「カテゴリ → プロジェクト → 活動記録」の形で整理します。活動記録をガクチカの材料として選び、課題・困難・行動・結果・学びを振り返ります。
 
@@ -31,7 +37,9 @@ AIによる文章の自動生成ではなく、経験を残し、後から見つ
 - 画面、状態管理、データ操作、ローカル永続化の責務を分ける
 - クライアント側の所有者チェックを、サーバー認証・認可と混同しない
 
-## Main Features
+---
+
+## ✨ Main Features
 
 - **活動記録**：タイトル、内容、日付、場所、プロジェクト、タグを記録・編集
 - **プロジェクト管理**：カテゴリ別にプロジェクトを整理し、関連する活動記録を表示
@@ -42,7 +50,9 @@ AIによる文章の自動生成ではなく、経験を残し、後から見つ
 - **プロフィール設定**：学年、志望業界、志望職種、主な活動を管理
 - **ローカル保存**：AsyncStorageにデータを保存し、起動時に復元
 
-## Technology Stack
+---
+
+## 🛠️ Technology Stack
 
 | 技術 | 用途 |
 | --- | --- |
@@ -54,7 +64,9 @@ AIによる文章の自動生成ではなく、経験を残し、後から見つ
 | AsyncStorage | 端末内のデータ永続化 |
 | Jest / jest-expo | ロジックと状態管理のテスト |
 
-## Architecture & Design
+---
+
+## 🏗️ Architecture & Design
 
 ### Application Architecture
 
@@ -62,13 +74,13 @@ AIによる文章の自動生成ではなく、経験を残し、後から見つ
 
 ```text
 Expo Routerの画面
-       ↓
+      ↓
 useAppStore（Zustand）
-       ↓
+      ↓
 createAppRepository（データ操作）
-       ↓
+      ↓
 Zustand persist middleware
-       ↓
+      ↓
 AsyncStorage
 ```
 
@@ -90,7 +102,7 @@ AsyncStorage
 
 ```text
 Category 1 ── * Project 1 ── * ActivityRecord
-                                * ── * GakuchikaRecord
+                               * ── * GakuchikaRecord
 
 ProfileSummary（独立したプロフィール情報）
 GakuchikaRecord.es（ガクチカに含まれるESデータ）
@@ -102,7 +114,9 @@ GakuchikaRecord.es（ガクチカに含まれるESデータ）
 
 画面コンポーネントにデータ操作を持たせず、状態とアクションをZustandのストアに集約します。データ操作はRepositoryを通じて行い、ストアの状態をAsyncStorageへ永続化します。
 
-## Technical Highlights
+---
+
+## 🔍 Technical Highlights
 
 ### データ整合性
 
@@ -124,7 +138,9 @@ AsyncStorageへの保存を順序付け、保存・復元の状態やエラー�
 
 現在の所有者チェックはクライアント側の整合性チェックです。サーバー側の認証・認可や、改ざんされたローカルデータへの保護を提供するものではありません。
 
-## UI/UX Design
+---
+
+## 🎨 UI/UX Design
 
 - ホームから活動記録を作成し、最近の記録を確認できる
 - ホーム、活動、ガクチカ、検索のタブから主要機能へ移動できる
@@ -133,7 +149,9 @@ AsyncStorageへの保存を順序付け、保存・復元の状態やエラー�
 - ES本文の文字数と上限を確認できる
 - 保存や復元に失敗した場合、エラー表示と再試行操作を提供する
 
-## Testing & Quality
+---
+
+## 🧪 Testing & Quality
 
 `npm run verify` でTypeScriptの型チェック、ESLint、Jestテストを実行できます。
 
@@ -145,7 +163,9 @@ npm run lint
 npm test
 ```
 
-## Future Development
+---
+
+## 🚀 Future Development
 
 以下は今後の構想であり、現在は実装されていません。
 
@@ -155,7 +175,9 @@ npm test
 - 実際のAI検索サービスとの接続
 - Embedding、ベクトル検索、RAGの検討
 
-## Setup & Run
+---
+
+## ⚙️ Setup & Run
 
 ```bash
 npm ci
@@ -170,7 +192,9 @@ npm run android
 npm run web
 ```
 
-## Repository & Documentation
+---
+
+## 🔗 Repository & Documentation
 
 - Repository: [taiga-ui/gakuchika-log](https://github.com/taiga-ui/gakuchika-log)
 - ドメイン、アーキテクチャ、セキュリティの設計資料：`docs/`
